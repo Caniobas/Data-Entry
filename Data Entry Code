@@ -1,0 +1,94 @@
+
+
+Private Sub ComboBox1_Change()
+    With cmbReason
+        .Clear
+        .AddItem "SIMULATION 1"
+        .AddItem "SIMULATION 2"
+        .AddItem "SIMULATION 3"
+        .AddItem "SIMULATION 4"
+    End With
+
+End Sub
+Private Sub cmdAdd_Click()
+    Dim newItem As String
+    newItem = Trim(txtNewReason.Value)  ' remove extra spaces
+    
+    ' Check if something is entered
+    If newItem = "" Then
+        MsgBox "Please type a reason first.", vbExclamation
+        Exit Sub
+    End If
+    
+    ' Avoid duplicate entries
+    Dim i As Long
+    For i = 0 To cmbReason.ListCount - 1
+        If cmbReason.List(i) = newItem Then
+            MsgBox "This reason is already in the list.", vbInformation
+            Exit Sub
+        End If
+    Next i
+    
+    ' Add the new reason
+    cmbReason.AddItem newItem
+    
+    ' Clear the textbox
+    txtNewReason.Value = ""
+End Sub
+
+
+
+Private Sub CommandButton1_Click()
+    If txtNewItem.Value = "" Then
+        MsgBox "Enter new item", vbExclamation
+        Exit Sub
+    End If
+
+    cmbReason.AddItem txtNewItem.Value
+    txtNewItem.Value = ""
+
+End Sub
+
+Private Sub CommandButton2_Click()
+    ' Check kung may napili
+    If cmbReason.ListIndex = -1 Then
+        MsgBox "Pumili muna ng item na tatanggalin", vbExclamation
+        Exit Sub
+    End If
+
+    ' Delete selected item
+    cmbReason.RemoveItem cmbReason.ListIndex
+
+End Sub
+
+Private Sub CommandButton7_Click()
+    ' Validation
+    If TextBox1.Value = "" Or TextBox2.Value = "" Then
+        MsgBox "Pakipunan lahat ng fields.", vbExclamation
+        Exit Sub
+    End If
+
+    ' DATA sheet ? continuous rows
+    Dim nextRow As Long
+    With Sheets("Data")
+        nextRow = .Cells(.Rows.Count, "A").End(xlUp).Row + 1
+        If nextRow < 2 Then nextRow = 2
+
+        .Range("A" & nextRow).Value = TextBox1.Value  ' Box1 ? A
+        .Range("B" & nextRow).Value = TextBox2.Value  ' Box2 ? B
+    End With
+
+    ' Instrument Repair Adding ? FIXED cells
+    With Sheets("Instrument Repair Adding")
+        .Range("B2").Value = TextBox1.Value  ' Box1
+        .Range("B4").Value = TextBox2.Value  ' Box2
+    End With
+
+    ' Clear textboxes
+    TextBox1.Value = ""
+    TextBox2.Value = ""
+
+    MsgBox "Data saved successfully!", vbInformation
+
+End Sub
+
